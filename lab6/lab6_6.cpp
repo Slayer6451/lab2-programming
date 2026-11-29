@@ -1,12 +1,13 @@
-#include <iostream>
-#include <vector>
 #include <algorithm>
+#include <functional>
+#include <iostream>
 #include <limits>
+#include <vector>
 
 // Функция для ввода списка чисел с валидацией
-std::vector<int> inputList(const std::string& label) {
+std::vector<double> inputList(const std::string& label) {
     int n;
-    std::vector<int> list;
+    std::vector<double> list;
 
     // Валидация количества элементов
     while (true) {
@@ -22,9 +23,9 @@ std::vector<int> inputList(const std::string& label) {
         }
     }
 
-    std::cout << "Введите " << n << " чисел:\n";
+    std::cout << "Введите " << n << " чисел :\n";
     while (static_cast<int>(list.size()) < n) {
-        int x;
+        double x;
         std::cin >> x;
 
         // Проверка корректности ввода каждого числа
@@ -43,16 +44,12 @@ std::vector<int> inputList(const std::string& label) {
 
 int main() {
     // Ввод списка пользователем
-    std::vector<int> numbers = inputList("Проверка отсортированности списка");
-
-    std::cout << "\nВаш список: ";
-    for (int x : numbers) std::cout << x << " ";
-    std::cout << "\n";
+    std::vector<double> numbers = inputList("Проверка отсортированности списка");
 
     // Проверяем порядок сортировки: возрастание, убывание или не отсортирован
     if (std::is_sorted(numbers.begin(), numbers.end())) {
         std::cout << "Список отсортирован по возрастанию.\n";
-    } else if (std::is_sorted(numbers.begin(), numbers.end(), std::greater<int>())) {
+    } else if (std::is_sorted(numbers.begin(), numbers.end(), std::greater<double>())) {
         std::cout << "Список отсортирован по убыванию.\n";
     } else {
         std::cout << "Список не отсортирован (ни по возрастанию, ни по убыванию).\n";
