@@ -1,6 +1,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <cctype>
 
 int main() {
     std::string text;
@@ -22,6 +23,18 @@ int main() {
 
     // Разбиваем текст на слова и ищем самое длинное
     while (stream >> word) {
+        // Пропускаем слова, состоящие только из цифр (числа)
+        bool hasLetter = false;
+        for (char c : word) {
+            if (std::isalpha(static_cast<unsigned char>(c))) {
+                hasLetter = true;
+                break;
+            }
+        }
+        if (!hasLetter) {
+            continue; // это число — пропускаем
+        }
+
         if (word.length() > longestWord.length()) {
             longestWord = word;
         }
