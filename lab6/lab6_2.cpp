@@ -15,7 +15,9 @@ int main() {
         }
         seen.insert(num);
     }
-
+    std::cout << "список: ";
+    for (int x : numbers) std::cout << x << " ";
+    std::cout << '\n';
     std::cout << "Дубликаты (set): ";
     for (int num : duplicates) {
         std::cout << num << " ";
