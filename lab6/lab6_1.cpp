@@ -1,14 +1,29 @@
 #include <algorithm>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <numeric>
 #include <random>
 #include <vector>
 
 int main() {
     int n;
-    std::cout << "Введите N: ";
-    std::cin >> n;
+
+    // Валидация ввода: только целое число больше 0
+    while (true) {
+        std::cout << "Введите N: ";
+        std::cin >> n;
+
+        // Проверяем, что ввод успешен и число положительное
+        if (std::cin.fail() || n <= 0) {
+            std::cout << "Ошибка: введите целое число больше 0!\n";
+            std::cin.clear();  // Сбрасываем флаг ошибки
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(),
+                            '\n');  // Очищаем буфер ввода
+        } else {
+            break;  // Ввод корректен, выходим из цикла
+        }
+    }
 
     std::random_device rd;
     std::mt19937 gen(rd());
