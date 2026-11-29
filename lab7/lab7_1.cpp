@@ -1,42 +1,53 @@
-#include <cctype>  // для isalpha()
+#include <cctype>
 #include <iostream>
 #include <sstream>
 #include <string>
 
-// Функция подсчёта слов в тексте с помощью istringstream
+// Проверка: это буква? (включая кириллицу в UTF-8, где байты >= 0x80)
+bool isLetter(unsigned char c) { return std::isalpha(c) || c >= 0x80; }
+
+// Функция подсчёта слов: знаки препинания вырезаются, числа не считаются
 int countWords(const std::string& text) {
     std::istringstream iss(text);
-    std::string word;
+    std::string token;
     int count = 0;
-    while (iss >> word) {
-        ++count;
+
+    while (iss >> token) {
+        // Оставляем в токене только буквы: "Hello," -> "Hello", "2" -> ""
+        std::string cleaned;
+        for (unsigned char c : token) {
+            if (isLetter(c)) {
+                cleaned += static_cast<char>(c);
+            }
+        }
+        // Если после очистки остались буквы — это слово
+        if (!cleaned.empty()) {
+            ++count;
+        }
     }
     return count;
 }
 
-// Функция проверки: строка содержит только буквы и пробелы
-bool isOnlyText(const std::string& text) {
-    if (text.empty()) return false;
-    for (char c : text) {
-        if (!std::isalpha(static_cast<unsigned char>(c)) && c != ' ') {
-            return false;
-        }
+// Функция проверки: текст должен содержать хотя бы одну букву
+// (цифры и знаки препинания теперь разрешены)
+bool isValidText(const std::string& text) {
+    for (unsigned char c : text) {
+        if (isLetter(c)) return true;
     }
-    return true;
+    return false;
 }
 
 int main() {
     std::string text;
 
-    // Цикл повторяется, пока пользователь не введёт корректный текст
     do {
         std::cout << "Введите текст: ";
         std::getline(std::cin, text);
 
-        if (!isOnlyText(text)) {
-            std::cout << "Ошибка! Введите только текст (буквы и пробелы).\n";
+        if (!isValidText(text)) {
+            std::cout << "Ошибка! Текст должен содержать хотя бы одно слово (буквы).\n";
         }
-    } while (!isOnlyText(text));
+    } while (!isValidText(text));
 
     std::cout << "Количество слов: " << countWords(text) << "\n";
     return 0;
