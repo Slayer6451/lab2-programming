@@ -1,8 +1,8 @@
 #include <algorithm>
-#include <numeric>
-#include <random>
 #include <iomanip>
 #include <iostream>
+#include <numeric>
+#include <random>
 #include <vector>
 
 int main() {
