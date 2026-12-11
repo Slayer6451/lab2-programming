@@ -1,8 +1,9 @@
+#include <windows.h>
+
 #include <cctype>
 #include <iostream>
 #include <sstream>
 #include <string>
-
 // Проверка: это буква? (включая кириллицу в UTF-8, где байты >= 0x80)
 bool isLetter(unsigned char c) { return std::isalpha(c) || c >= 0x80; }
 
@@ -39,7 +40,8 @@ bool isValidText(const std::string& text) {
 
 int main() {
     std::string text;
-
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
     do {
         std::cout << "Введите текст: ";
         std::getline(std::cin, text);

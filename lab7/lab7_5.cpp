@@ -1,10 +1,13 @@
+#include <windows.h>
+
 #include <iomanip>
 #include <iostream>
 #include <string>
 #include <tuple>
 #include <vector>
-
 int main() {
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
     std::vector<std::tuple<std::string, int, double>> students = {
         {"Иван", 25, 4.5}, {"Мария", 22, 4.85}, {"Пётр", 30, 4.2}, {"Анна", 20, 4.95}};
 

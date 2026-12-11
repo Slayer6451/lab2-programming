@@ -1,7 +1,8 @@
+#include <windows.h>
+
 #include <iostream>
 #include <regex>
 #include <string>
-
 bool validateEmail(const std::string& email) {
     // Регулярное выражение для email: имя_пользователя@домен.зона
     // [\w.+-]+ — имя из букв, цифр, точек, плюсов и дефисов
@@ -32,13 +33,15 @@ bool validateUrl(const std::string& url) {
 }
 
 int main() {
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
     // std::boolalpha заставляет cout выводить true/false вместо 1/0
     std::cout << std::boolalpha;
 
     std::cout << "Email valid: " << validateEmail("ivan@example.com") << "\n";
-    std::cout << "Email invalid: " << validateEmail("invalid@") << "\n";          
-    std::cout << "Phone valid: " << validatePhone("+7 (999) 123-45-67") << "\n"; 
-    std::cout << "URL valid: " << validateUrl("https://example.com") << "\n";     
+    std::cout << "Email invalid: " << validateEmail("invalid@") << "\n";
+    std::cout << "Phone valid: " << validatePhone("+7 (999) 123-45-67") << "\n";
+    std::cout << "URL valid: " << validateUrl("https://example.com") << "\n";
 
     return 0;
 }

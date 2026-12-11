@@ -1,7 +1,8 @@
-#include <iostream>
-#include <string>
-#include <limits>
+#include <windows.h>
 
+#include <iostream>
+#include <limits>
+#include <string>
 std::string caesarCipher(const std::string& text, int shift) {
     std::string result = text;
     for (char& c : result) {
@@ -16,14 +17,15 @@ std::string caesarCipher(const std::string& text, int shift) {
 int main() {
     std::string original;
     int shift;
-
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
     // Считываем текст с проверкой на пустую строку
     while (true) {
         std::cout << "Введите текст: ";
         std::getline(std::cin, original);
 
         if (!original.empty()) {
-            break; // текст введён корректно, выходим из цикла
+            break;  // текст введён корректно, выходим из цикла
         }
         std::cout << "Ошибка: строка не может быть пустой. Попробуйте ещё раз.\n";
     }
@@ -39,7 +41,7 @@ int main() {
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             std::cout << "Ошибка: введено не число. Попробуйте ещё раз.\n";
         } else {
-            break; // число введено корректно
+            break;  // число введено корректно
         }
     }
 

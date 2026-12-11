@@ -1,8 +1,9 @@
+#include <windows.h>
+
 #include <algorithm>
 #include <cctype>
 #include <iostream>
 #include <string>
-
 bool isPalindrome(const std::string& text) {
     // Очистка: только буквы и цифры, нижний регистр
     std::string cleaned;
@@ -19,6 +20,8 @@ bool isPalindrome(const std::string& text) {
 }
 
 int main() {
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
     std::string tests[] = {"А роза упала на лапу Азора", "Madam, I'm Adam", "Hello, World!",
                            "12321", "racecar"};
 

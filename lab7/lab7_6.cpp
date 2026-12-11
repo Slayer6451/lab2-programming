@@ -1,10 +1,13 @@
+#include <windows.h>
+
+#include <cctype>
 #include <iostream>
 #include <sstream>
 #include <string>
-#include <cctype>
-
 int main() {
     std::string text;
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
 
     // Считываем текст с проверкой на пустую строку
     while (true) {
@@ -32,7 +35,7 @@ int main() {
             }
         }
         if (!hasLetter) {
-            continue; // это число — пропускаем
+            continue;  // это число — пропускаем
         }
 
         if (word.length() > longestWord.length()) {
