@@ -1,3 +1,5 @@
+#include <windows.h>
+
 #include <iostream>
 #include <string>
 
@@ -30,6 +32,9 @@ int binarySearch(int arr[], int target, int low, int high) {
 }
 
 int main() {
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
+
     // Демонстрация работы всех четырёх рекурсивных функций
     std::cout << sumDigits(12345) << "\n";            // 15
     std::cout << reverseString("Python") << "\n";     // nohtyP

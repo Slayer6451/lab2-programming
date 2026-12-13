@@ -1,3 +1,5 @@
+#include <windows.h>
+
 #include <cmath>
 #include <iostream>
 
@@ -11,6 +13,9 @@ bool simple(int n) {
 }
 
 int main() {
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
+
     int limit;
 
     // Запрос числа у пользователя с проверкой корректности ввода
