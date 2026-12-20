@@ -1,7 +1,8 @@
+#include <windows.h>
+
 #include <cmath>
 #include <iostream>
 #include <string>
-
 // Рекурсивная функция суммы цифр числа
 int sumDigits(int n) {
     if (n < 0) n = -n;  // обрабатываем отрицательные числа
@@ -70,6 +71,8 @@ std::string readString(const std::string& prompt) {
 }
 
 int main() {
+    SetConsoleOutputCP(65001);  // переключает вывод на UTF-8
+    SetConsoleCP(65001);        //  переключает ввод на UTF-8
     std::cout << "===== Демонстрация рекурсивных функций =====\n\n";
 
     // 1) Сумма цифр числа
