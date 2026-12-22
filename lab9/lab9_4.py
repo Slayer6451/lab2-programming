@@ -22,3 +22,4 @@ print("все четные числа в диапазоне:")
 for n in even_numbers(start, stop):
     print(n, end=" ")
 print()
+# сдача работы
