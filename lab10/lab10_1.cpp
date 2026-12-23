@@ -21,6 +21,6 @@ void filterErrors(const std::string& filename) {
 }
 
 int main() {
-    filterErrors("lab10_1_log.log");  // файл лога лежит рядом с программой
+    filterErrors("lab10_1.log");  // файл лога лежит рядом с программой
     return 0;
 }
