@@ -1,4 +1,5 @@
-﻿#include <fstream>
+﻿#include <windows.h>  // SetConsoleOutputCP подключает вывод русского текста в UTF-8
+#include <fstream>
 #include <iostream>
 #include <string>
 
@@ -21,6 +22,7 @@ void filterErrors(const std::string& filename) {
 }
 
 int main() {
+    SetConsoleOutputCP(65001);  // переводим консоль на UTF-8, чтобы русский текст выводился корректно
     filterErrors("lab10_1.log");  // файл лога лежит рядом с программой
     return 0;
 }
