@@ -1,4 +1,4 @@
-#include <iostream>
+﻿#include <iostream>
 #include <fstream>
 #include <string>
 
@@ -21,6 +21,6 @@ void filterErrors(const std::string& filename) {
 }
 
 int main() {
-    filterErrors("app.log");  // файл лога лежит рядом с программой
+    filterErrors("lab10_1.log");  // файл лога лежит рядом с программой
     return 0;
 }
