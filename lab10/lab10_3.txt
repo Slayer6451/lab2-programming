@@ -1,0 +1,7 @@
+https://example.com/page1
+http://google.com/search?q=test
+https://example.com/about
+https://github.com/Slayer6451/lab2-programming
+http://google.com/maps
+https://python.org
+https://github.com/login
