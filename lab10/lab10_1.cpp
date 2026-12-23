@@ -1,5 +1,5 @@
-﻿#include <iostream>
-#include <fstream>
+﻿#include <fstream>
+#include <iostream>
 #include <string>
 
 // Читает файл построчно и выводит строки, содержащие слово ERROR
