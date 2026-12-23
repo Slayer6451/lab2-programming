@@ -1,6 +1,6 @@
 # Читает URL из файла и выводит уникальные домены
 with open("lab10_3.txt", "r", encoding="utf-8") as file:
-    domains = set()
+    domains = set() # список с уникальными доменами
     for line in file:
         url = line.strip()
         if "://" not in url:

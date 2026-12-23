@@ -1,10 +1,9 @@
-#include <windows.h>  // SetConsoleOutputCP подключает вывод русского текста в UTF-8
-#include <iostream>
-#include <fstream>
-#include <vector>
-#include <numeric>
 #include <algorithm>
-
+#include <fstream>
+#include <iostream>
+#include <numeric>
+#include <vector>
+#include <windows.h>
 // Читает числа из файла и печатает их сумму, среднее и максимум
 int main() {
     SetConsoleOutputCP(65001);  // переводим консоль на UTF-8, чтобы русский текст выводился корректно
