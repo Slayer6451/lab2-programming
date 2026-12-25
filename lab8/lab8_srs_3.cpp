@@ -85,9 +85,8 @@ int main() {
                     std::cout << "Ошибка! Степень должна быть >= 0.\n";
                     break;
                 }
-                long long result = (choice == 4)
-                    ? powerRecursive(base, exp)
-                    : powerIterative(base, exp);
+                long long result =
+                    (choice == 4) ? powerRecursive(base, exp) : powerIterative(base, exp);
                 std::cout << "Результат: " << result << "\n";
                 break;
             }
