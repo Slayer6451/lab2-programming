@@ -37,11 +37,8 @@ int main() {
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
 
-    std::string text1, text2;
-    std::cout << "Введите первый текст: ";
-    std::getline(std::cin, text1);
-    std::cout << "Введите второй текст: ";
-    std::getline(std::cin, text2);
+    std::string text1 = "кошка ест рыбу, а собака ест мясо.";
+    std::string text2 = "собака ест мясо, а кошка пьёт молоко.";
 
     std::unordered_set<std::string> words1 = getWords(text1);
     std::unordered_set<std::string> words2 = getWords(text2);
@@ -51,6 +48,8 @@ int main() {
         if (words2.count(w) > 0) common.insert(w);
     }
 
+    std::cout << "Текст 1: " << text1 << "\n";
+    std::cout << "Текст 2: " << text2 << "\n";
     std::cout << "\nОбщие слова (" << common.size() << "): ";
     for (const std::string& w : common) {
         std::cout << w << " ";
